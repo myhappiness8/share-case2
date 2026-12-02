@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#052026">
+  <title>三亚 · 把冬天过成夏天｜旅行海报</title>
+  <meta name="description" content="三亚旅行海报：北纬 18° 的椰风、碧海与日落，附目的地清单、三日行程、必吃美食与出行贴士。">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ---------- 基础 ---------- */
+    :root {
+      --ink: #10201d;
+      --ink-soft: #40544f;
+      --muted: #5c6f69;
+      --cream: #fff9ef;
+      --cream-deep: #f7ecd9;
+      --line: #e7d8c0;
+      --teal: #0d6b68;
+      --teal-deep: #073b3f;
+      --sea: #157f82;
+      --coral: #e2593f;
+      --coral-ink: #c4452f;
+      --sun: #f2b45c;
+      --gutter: clamp(20px, 5vw, 60px);
+      --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Songti SC", "STSong", "SimSun", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+      --shadow: 0 24px 60px -32px rgba(16, 32, 29, .38);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: .05;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    ::selection { background: #f4c98e; color: #1c1207; }
+
+    h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    a { color: inherit; }
+
+    img, svg { display: block; }
+
+    .wrap {
+      width: min(1180px, 100% - var(--gutter) * 2);
+      margin-inline: auto;
+    }
+
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: -100px;
+      z-index: 120;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--cream);
+      text-decoration: none;
+      transition: top .2s ease;
+    }
+    .skip:focus-visible { top: 16px; }
+
+    :focus-visible {
+      outline: 2px solid var(--coral);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* ---------- 排版组件 ---------- */
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: var(--coral-ink);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: currentColor;
+      opacity: .8;
+    }
+    .eyebrow--light { color: #f3bd7a; }
+
+    .section-head { margin-bottom: clamp(38px, 5vw, 64px); }
+
+    .section-head h2 {
+      margin-top: 18px;
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4.6vw, 58px);
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: .02em;
+      color: var(--ink);
+    }
+    .section-head h2 em {
+      font-style: normal;
+      color: var(--teal);
+    }
+    .section-head .lede {
+      margin-top: 20px;
+      max-width: 46ch;
+      color: var(--ink-soft);
+      font-size: clamp(14px, 1.3vw, 16px);
+    }
+    .section-head--dark h2 { color: #fff6e7; }
+    .section-head--dark h2 em { color: #f3bd7a; }
+    .section-head--dark .lede { color: rgba(255, 246, 231, .72); }
+
+    .section-head--split {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(24px, 5vw, 80px);
+      align-items: end;
+    }
+    .section-head--split .lede { margin-top: 0; padding-bottom: 6px; }
+
+    .reveal {
+      transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+    }
+    .js .reveal { opacity: 0; transform: translateY(26px); }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* ---------- 1. 海报首屏 ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      overflow: hidden;
+      background: #04222b;
+      color: #fff7e9;
+      isolation: isolate;
+    }
+    .hero__scene {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+    .hero__scene svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero__scene .scene--mobile { display: none; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(2, 15, 22, .42) 0%, rgba(2, 15, 22, 0) 34%),
+        radial-gradient(120% 85% at 50% 52%, rgba(1, 14, 18, 0) 42%, rgba(1, 14, 18, .5) 100%),
+        linear-gradient(0deg, rgba(2, 16, 20, .72) 0%, rgba(2, 16, 20, 0) 42%);
+    }
+    .hero__frame {
+      position: absolute;
+      inset: clamp(12px, 2vw, 26px);
+      border: 1px solid rgba(255, 243, 224, .24);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .hero__frame::before,
+    .hero__frame::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border: 1px solid rgba(255, 243, 224, .55);
+    }
+    .hero__frame::before { left: -1px; top: -1px; border-right: 0; border-bottom: 0; }
+    .hero__frame::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
+
+    .hero__inner {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(38px, 5vw, 64px) clamp(30px, 6vw, 86px);
+      width: 100%;
+    }
+
+    .hero__top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+      color: rgba(255, 247, 233, .78);
+    }
+    .hero__top span:last-child { text-align: right; }
+
+    .hero__center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(28px, 5vh, 56px) 0;
+    }
+
+    .hero__kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: clamp(10px, 1vw, 12px);
+      letter-spacing: .5em;
+      text-transform: uppercase;
+      color: #ffd9a6;
+      text-indent: .5em;
+    }
+    .hero__kicker::before,
+    .hero__kicker::after {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+      opacity: .65;
+    }
+
+    .hero__title {
+      margin: .1em 0 .04em;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(92px, 17.5vw, 210px);
+      line-height: .98;
+      letter-spacing: .06em;
+      text-indent: .06em;
+      background: linear-gradient(178deg, #fffaf1 8%, #ffe9c9 52%, #ffc9a0 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 22px 46px rgba(1, 16, 20, .45));
+    }
+
+    .hero__en {
+      font-size: clamp(11px, 1.15vw, 14px);
+      font-weight: 500;
+      letter-spacing: .62em;
+      text-indent: .62em;
+      text-transform: uppercase;
+      color: rgba(255, 247, 233, .8);
+    }
+
+    .hero__rule {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: clamp(22px, 3.4vh, 34px) 0 14px;
+      width: min(340px, 52vw);
+      color: rgba(255, 243, 224, .5);
+    }
+    .hero__rule::before,
+    .hero__rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: currentColor;
+    }
+    .hero__rule span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #f3bd7a;
+    }
+
+    .hero__tagline {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.6vw, 32px);
+      letter-spacing: .14em;
+      text-indent: .14em;
+      color: #fff7e9;
+      text-shadow: 0 2px 22px rgba(2, 18, 22, .38);
+    }
+    .hero__sub {
+      margin-top: 12px;
+      font-size: clamp(12px, 1.1vw, 14px);
+      letter-spacing: .18em;
+      color: rgba(255, 247, 233, .92);
+      text-shadow: 0 1px 4px rgba(2, 18, 22, .55), 0 0 26px rgba(2, 18, 22, .4);
+    }
+
+    .hero__bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero__facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 26px;
+      font-size: 11px;
+      letter-spacing: .18em;
+      color: rgba(255, 247, 233, .78);
+    }
+    .hero__facts li {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-shadow: 0 1px 12px rgba(2, 18, 22, .6);
+    }
+    .hero__facts li + li::before {
+      content: "";
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #f3bd7a;
+      margin-right: 4px;
+      opacity: .9;
+    }
+    .hero__facts b { font-weight: 600; color: #ffd9a6; }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 10px;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: rgba(255, 247, 233, .62);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .scroll-cue i {
+      display: block;
+      width: 1px;
+      height: 46px;
+      background: linear-gradient(180deg, rgba(255, 243, 224, .1), #f3bd7a);
+      animation: cue 2.4s ease-in-out infinite;
+      transform-origin: top;
+    }
+    @keyframes cue {
+      0%, 100% { transform: scaleY(.35); opacity: .45; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .hero__side {
+      position: absolute;
+      right: clamp(28px, 4vw, 54px);
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      letter-spacing: .5em;
+      color: rgba(255, 247, 233, .42);
+      z-index: 2;
+    }
+
+    /* 首屏入场 */
+    .js .hero__center > * {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: rise 1.1s cubic-bezier(.2, .7, .2, 1) forwards;
+    }
+    .js .hero__center > :nth-child(1) { animation-delay: .15s; }
+    .js .hero__center > :nth-child(2) { animation-delay: .3s; }
+    .js .hero__center > :nth-child(3) { animation-delay: .45s; }
+    .js .hero__center > :nth-child(4) { animation-delay: .55s; }
+    .js .hero__center > :nth-child(5) { animation-delay: .65s; }
+    .js .hero__center > :nth-child(6) { animation-delay: .75s; }
+    @keyframes rise {
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ---------- 2. 开篇 ---------- */
+    .intro { padding: clamp(72px, 10vw, 132px) 0 clamp(48px, 7vw, 90px); }
+
+    .intro__grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(36px, 6vw, 96px);
+      align-items: center;
+    }
+
+    .intro__lead h2 {
+      margin-top: 20px;
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4.2vw, 54px);
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: .02em;
+    }
+    .intro__lead h2 span { color: var(--coral); }
+    .intro__lead .lede {
+      margin-top: 26px;
+      max-width: 44ch;
+      color: var(--ink-soft);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-left: 1px solid var(--line);
+      border-top: 1px solid var(--line);
+    }
+    .stat {
+      padding: clamp(22px, 3vw, 34px) clamp(18px, 2.6vw, 32px) clamp(18px, 2.6vw, 26px);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .stat strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: clamp(38px, 4.4vw, 56px);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--teal-deep);
+    }
+    .stat strong span {
+      font-size: .42em;
+      margin-left: 3px;
+      letter-spacing: .04em;
+      color: var(--teal);
+    }
+    .stat p {
+      margin-top: 12px;
+      font-size: 12px;
+      letter-spacing: .16em;
+      color: var(--muted);
+    }
+
+    /* ---------- 3. 目的地 ---------- */
+    .places {
+      padding: clamp(40px, 6vw, 80px) 0 clamp(72px, 10vw, 130px);
+    }
+    .places .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .places .section-head .lede {
+      max-width: 34ch;
+      padding-bottom: 8px;
+    }
+
+    .places__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(18px, 2.4vw, 30px);
+    }
+
+    .place {
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 1px 0 rgba(16, 32, 29, .02);
+      transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s ease, border-color .5s ease;
+    }
+    .place:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: #dcc9a9;
+    }
+
+    .place__art {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 74% 33%, var(--sun) 0 9%, rgba(255, 255, 255, 0) 9.8%),
+        radial-gradient(90% 46% at 74% 60%, rgba(255, 214, 158, .5), rgba(255, 255, 255, 0) 60%),
+        linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 60%, var(--sea1) 60.4%, var(--sea2) 100%);
+    }
+    .place__art::before {
+      content: "";
+      position: absolute;
+      left: -2%;
+      right: -2%;
+      top: 49.5%;
+      height: 11%;
+      background: var(--island);
+      clip-path: polygon(0 100%, 0 56%, 7% 46%, 13% 60%, 20% 38%, 27% 56%, 34% 48%, 41% 68%, 49% 50%, 57% 60%, 65% 42%, 73% 58%, 81% 48%, 89% 62%, 95% 52%, 100% 58%, 100% 100%);
+      opacity: .92;
+    }
+    .place__art::after {
+      content: "";
+      position: absolute;
+      inset: 60.4% 0 0 0;
+      background:
+        radial-gradient(38% 120% at 74% 0%, rgba(255, 226, 176, .55), rgba(255, 226, 176, 0) 70%),
+        repeating-linear-gradient(180deg, rgba(255, 255, 255, 0) 0 12px, rgba(255, 255, 255, .16) 12px 13px);
+      -webkit-mask-image: linear-gradient(180deg, #000 8%, rgba(0, 0, 0, .35) 70%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(180deg, #000 8%, rgba(0, 0, 0, .35) 70%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .place__num {
+      position: absolute;
+      z-index: 2;
+      left: 18px;
+      top: 14px;
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1;
+      color: rgba(255, 252, 244, .92);
+      letter-spacing: .02em;
+      text-shadow: 0 6px 20px rgba(6, 30, 32, .25);
+    }
+    .place__en {
+      position: absolute;
+      z-index: 2;
+      left: 20px;
+      bottom: 14px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: rgba(255, 252, 244, .85);
+    }
+
+    .place__body { padding: 22px 22px 24px; }
+    .place__body h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .place__body p {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--ink-soft);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .tags li {
+      padding: 3px 10px;
+      border: 1px solid #e2d2b8;
+      border-radius: 999px;
+      font-size: 10.5px;
+      letter-spacing: .1em;
+      color: #7c6a50;
+      background: #fdf6ea;
+    }
+
+    /* ---------- 4. 行程 ---------- */
+    .days {
+      position: relative;
+      background:
+        radial-gradient(85% 70% at 88% 0%, rgba(35, 122, 112, .55), rgba(35, 122, 112, 0) 62%),
+        radial-gradient(60% 60% at 0% 100%, rgba(154, 78, 48, .35), rgba(154, 78, 48, 0) 60%),
+        #07292c;
+      color: #fff6e7;
+      padding: clamp(72px, 10vw, 130px) 0;
+      overflow: hidden;
+    }
+    .days::before {
+      content: "SANYA";
+      position: absolute;
+      right: -2vw;
+      bottom: -6vw;
+      font-family: var(--font-serif);
+      font-size: clamp(120px, 26vw, 340px);
+      line-height: 1;
+      letter-spacing: .06em;
+      color: rgba(255, 246, 231, .045);
+      pointer-events: none;
+    }
+    .days .wrap { position: relative; z-index: 1; }
+
+    .days__list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(22px, 3vw, 38px);
+    }
+    .day {
+      border-top: 1px solid rgba(255, 246, 231, .22);
+      padding-top: 22px;
+    }
+    .day__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .day__no {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 3.4vw, 44px);
+      font-weight: 600;
+      color: #f3bd7a;
+      letter-spacing: .04em;
+    }
+    .day__en {
+      font-size: 9px;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+      color: rgba(255, 246, 231, .55);
+    }
+    .day h3 {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 1.9vw, 24px);
+      font-weight: 600;
+      letter-spacing: .03em;
+    }
+    .day__steps { margin-top: 16px; }
+    .day__steps li {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: rgba(255, 246, 231, .76);
+      border-top: 1px dashed rgba(255, 246, 231, .13);
+    }
+    .day__steps li:first-child { border-top: 0; }
+    .day__steps time {
+      color: #f3bd7a;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+
+    /* ---------- 5. 味觉 ---------- */
+    .taste { padding: clamp(72px, 10vw, 128px) 0; }
+    .taste__grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: clamp(36px, 6vw, 90px);
+      align-items: start;
+    }
+    .taste__intro .lede {
+      margin-top: 20px;
+      max-width: 34ch;
+      color: var(--ink-soft);
+    }
+    .taste__note {
+      margin-top: 26px;
+      padding: 14px 18px;
+      border-left: 2px solid var(--coral);
+      background: #fdf3e3;
+      font-size: 12.5px;
+      color: #7c6a50;
+      line-height: 1.8;
+    }
+
+    .taste__night {
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .taste__night h3 {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      color: var(--ink);
+    }
+    .taste__night ul {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .taste__night li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+    .taste__night li span:last-child {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+
+    .taste__list li {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 18px;
+      align-items: baseline;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+    .taste__list li:last-child { border-bottom: 1px solid var(--line); }
+    .taste__idx {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: .1em;
+      color: var(--coral-ink);
+    }
+    .taste__list h3 {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: .03em;
+    }
+    .taste__list p {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .taste__tag {
+      font-size: 10px;
+      letter-spacing: .18em;
+      color: var(--teal);
+      white-space: nowrap;
+      padding-top: 4px;
+    }
+
+    /* ---------- 6. 贴士 ---------- */
+    .tips {
+      background: var(--cream-deep);
+      padding: clamp(72px, 10vw, 120px) 0;
+    }
+    .tips__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(16px, 2.2vw, 26px);
+    }
+    .tip {
+      background: #fffdf8;
+      border: 1px solid #e8d9c2;
+      border-radius: 18px;
+      padding: clamp(22px, 2.6vw, 30px);
+    }
+    .tip svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--teal);
+      stroke-width: 1.4;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tip h3 {
+      margin-top: 18px;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: .03em;
+    }
+    .tip p {
+      margin-top: 8px;
+      font-size: 12.5px;
+      line-height: 1.8;
+      color: var(--ink-soft);
+    }
+
+    /* ---------- 7. 结尾 ---------- */
+    .outro {
+      position: relative;
+      padding: clamp(80px, 11vw, 150px) 0;
+      text-align: center;
+      overflow: hidden;
+      color: #fff6e7;
+      background:
+        radial-gradient(70% 90% at 50% 115%, rgba(255, 191, 118, .4), rgba(255, 191, 118, 0) 62%),
+        linear-gradient(180deg, #0a3a3d 0%, #06262b 100%);
+    }
+    .outro .eyebrow { justify-content: center; color: #f3bd7a; }
+    .outro .eyebrow::before { display: none; }
+    .outro h2 {
+      margin-top: 20px;
+      font-family: var(--font-serif);
+      font-size: clamp(40px, 6.4vw, 82px);
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-indent: .08em;
+      line-height: 1.3;
+    }
+    .outro p {
+      margin-top: 18px;
+      font-size: 12.5px;
+      letter-spacing: .28em;
+      color: rgba(255, 246, 231, .62);
+    }
+    .outro a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 40px;
+      padding: 12px 26px;
+      border: 1px solid rgba(255, 243, 224, .4);
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #ffdfae;
+      transition: background .3s ease, color .3s ease, border-color .3s ease;
+    }
+    .outro a:hover {
+      background: #ffdfae;
+      border-color: #ffdfae;
+      color: #123028;
+    }
+
+    footer {
+      background: #041e22;
+      color: rgba(255, 246, 231, .5);
+      padding: 28px 0;
+      font-size: 10.5px;
+      letter-spacing: .2em;
+    }
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer span:last-child { text-align: right; }
+
+    /* ---------- 响应式 ---------- */
+    @media (max-width: 980px) {
+      .hero__side { display: none; }
+      .intro__grid,
+      .taste__grid,
+      .section-head--split { grid-template-columns: 1fr; }
+      .places__grid { grid-template-columns: repeat(2, 1fr); }
+      .days__list { grid-template-columns: 1fr; }
+      .day { padding-top: 26px; }
+      .day__steps li { grid-template-columns: 62px 1fr; }
+      .tips__grid { grid-template-columns: repeat(2, 1fr); }
+      .places .section-head {
+        display: block;
+      }
+      .places .section-head .lede { margin-top: 20px; }
+    }
+
+    @media (max-width: 640px) {
+      .hero__scene .scene--desktop { display: none; }
+      .hero__scene .scene--mobile { display: block; }
+      .hero__center { transform: translateY(-26px); }
+      .hero__title { font-size: clamp(84px, 27vw, 128px); }
+      .hero__inner { padding: 32px 24px 26px; }
+      .hero__frame { inset: 10px; }
+      .hero__bottom { flex-direction: column; align-items: flex-start; gap: 18px; }
+      .scroll-cue i { height: 32px; }
+      .hero__facts { font-size: 10px; gap: 6px 18px; }
+      .intro__lead .lede,
+      .section-head .lede { font-size: 13.5px; }
+      .places__grid { grid-template-columns: 1fr; }
+      .taste__list li { grid-template-columns: 34px 1fr; }
+      .taste__tag { grid-column: 2; padding-top: 0; }
+      .tips__grid { grid-template-columns: 1fr; }
+      .stat strong { font-size: 38px; }
+      footer .wrap { flex-direction: column; }
+      footer span:last-child { text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .js .reveal { opacity: 1; transform: none; }
+      .js .hero__center > * { opacity: 1; transform: none; animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <!-- ================= 海报首屏 ================= -->
+  <header class="hero" id="top">
+    <div class="hero__scene" aria-hidden="true">
+      <svg class="scene--desktop" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <defs>
+          <linearGradient id="skyGradient" x1="0" y1="0" x2="0" y2="640" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#031a28"/>
+            <stop offset=".3" stop-color="#07394a"/>
+            <stop offset=".55" stop-color="#0f636c"/>
+            <stop offset=".74" stop-color="#a9625c"/>
+            <stop offset=".885" stop-color="#e8945f"/>
+            <stop offset="1" stop-color="#ffd08d"/>
+          </linearGradient>
+          <linearGradient id="seaGradient" x1="0" y1="640" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#1f807d"/>
+            <stop offset=".3" stop-color="#0e5c61"/>
+            <stop offset="1" stop-color="#04222a"/>
+          </linearGradient>
+          <radialGradient id="sunGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffe7b8" stop-opacity=".9"/>
+            <stop offset=".38" stop-color="#ffca88" stop-opacity=".34"/>
+            <stop offset="1" stop-color="#ffca88" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="sunReflection" x1="0" y1="640" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#ffd39a" stop-opacity=".5"/>
+            <stop offset=".55" stop-color="#ffb877" stop-opacity=".1"/>
+            <stop offset="1" stop-color="#ffb877" stop-opacity="0"/>
+          </linearGradient>
+          <pattern id="wavePattern" width="180" height="30" patternUnits="userSpaceOnUse">
+            <path d="M0 15 q45 -9 90 0 t90 0" fill="none" stroke="#d8f2e8" stroke-opacity=".2" stroke-width="2"/>
+          </pattern>
+          <g id="palmLeaf">
+            <path d="M0 0 C -55 -62 -140 -86 -225 -62 C -160 -44 -92 -14 -6 14 Z"/>
+          </g>
+          <filter id="softBlur" x="-60%" y="-10%" width="220%" height="130%">
+            <feGaussianBlur stdDeviation="9"/>
+          </filter>
+        </defs>
+
+        <!-- 天空 -->
+        <rect width="1440" height="650" fill="url(#skyGradient)"/>
+        <circle cx="1024" cy="498" r="330" fill="url(#sunGlow)"/>
+        <circle cx="1024" cy="498" r="86" fill="#ffdc9d"/>
+
+        <!-- 海鸟 -->
+        <g fill="none" stroke="#04202a" stroke-width="3" stroke-linecap="round" opacity=".65">
+          <path d="M298 208 q13 -12 26 0 q13 -12 26 0"/>
+          <path d="M378 166 q10 -9 20 0 q10 -9 20 0"/>
+          <path d="M948 214 q8 -7 16 0 q8 -7 16 0"/>
+        </g>
+
+        <!-- 远岛 -->
+        <g fill="#053a3e">
+          <path d="M0 640 L0 612 C 42 600 74 612 112 604 C 152 596 184 610 222 606 C 262 602 292 618 330 612 L 330 640 Z" opacity=".85"/>
+          <path d="M900 640 C 948 626 990 634 1034 618 C 1082 600 1132 622 1180 610 C 1238 596 1300 616 1360 604 L 1440 600 L 1440 640 Z" opacity=".8"/>
+        </g>
+
+        <!-- 帆船 -->
+        <g fill="#04262b">
+          <path d="M508 639 l6 -34 l2 34 Z"/>
+          <path d="M514 640 l26 -2 l-3 4 l-20 1 Z"/>
+        </g>
+
+        <!-- 海面 -->
+        <rect x="0" y="640" width="1440" height="260" fill="url(#seaGradient)"/>
+        <path d="M1004 640 L1044 640 L1078 900 L970 900 Z" fill="url(#sunReflection)" filter="url(#softBlur)" opacity=".72"/>
+        <rect x="0" y="646" width="1440" height="254" fill="url(#wavePattern)" opacity=".55"/>
+        <g fill="none" stroke="#ffe3b6" stroke-linecap="round" opacity=".35">
+          <path d="M978 668 q46 -5 92 0" stroke-width="2"/>
+          <path d="M962 706 q60 -6 120 0" stroke-width="2"/>
+          <path d="M998 760 q44 -5 88 0" stroke-width="2"/>
+        </g>
+
+        <!-- 椰树（左） -->
+        <g fill="#02161a">
+          <g transform="translate(96 908) scale(1.12)">
+            <path d="M-14 0 C 10 -150 18 -280 -2 -400 L 22 -402 C 44 -280 34 -140 12 0 Z"/>
+            <g transform="translate(8 -400)">
+              <use href="#palmLeaf"/>
+              <use href="#palmLeaf" transform="rotate(16)"/>
+              <use href="#palmLeaf" transform="rotate(-36)"/>
+              <use href="#palmLeaf" transform="rotate(-68)"/>
+              <use href="#palmLeaf" transform="rotate(-100)"/>
+              <g transform="scale(-1 1)">
+                <use href="#palmLeaf"/>
+                <use href="#palmLeaf" transform="rotate(16)"/>
+                <use href="#palmLeaf" transform="rotate(-36)"/>
+                <use href="#palmLeaf" transform="rotate(-68)"/>
+              </g>
+              <circle cx="-2" cy="12" r="9"/>
+              <circle cx="-20" cy="22" r="7"/>
+              <circle cx="10" cy="26" r="6.5"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- 椰树（右） -->
+        <g fill="#02161a">
+          <g transform="translate(1382 908) scale(.82)">
+            <path d="M-16 0 C 12 -150 20 -280 -4 -400 L 24 -402 C 50 -280 38 -140 14 0 Z"/>
+            <g transform="translate(6 -400)">
+              <use href="#palmLeaf"/>
+              <use href="#palmLeaf" transform="rotate(18)"/>
+              <use href="#palmLeaf" transform="rotate(-38)"/>
+              <use href="#palmLeaf" transform="rotate(-72)"/>
+              <use href="#palmLeaf" transform="rotate(-104)"/>
+              <g transform="scale(-1 1)">
+                <use href="#palmLeaf"/>
+                <use href="#palmLeaf" transform="rotate(18)"/>
+                <use href="#palmLeaf" transform="rotate(-38)"/>
+                <use href="#palmLeaf" transform="rotate(-72)"/>
+              </g>
+              <circle cx="-2" cy="12" r="9"/>
+              <circle cx="18" cy="20" r="7"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <!-- 移动端海报构图 -->
+      <svg class="scene--mobile" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <linearGradient id="skyMobile" x1="0" y1="0" x2="0" y2="630" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#031a28"/>
+            <stop offset=".32" stop-color="#07394a"/>
+            <stop offset=".58" stop-color="#0f636c"/>
+            <stop offset=".76" stop-color="#a9625c"/>
+            <stop offset=".9" stop-color="#e8945f"/>
+            <stop offset="1" stop-color="#ffd08d"/>
+          </linearGradient>
+          <linearGradient id="seaMobile" x1="0" y1="630" x2="0" y2="844" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#1f807d"/>
+            <stop offset=".3" stop-color="#0e5c61"/>
+            <stop offset="1" stop-color="#04222a"/>
+          </linearGradient>
+          <radialGradient id="sunGlowMobile" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffe7b8" stop-opacity=".9"/>
+            <stop offset=".4" stop-color="#ffca88" stop-opacity=".3"/>
+            <stop offset="1" stop-color="#ffca88" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="sunReflectionMobile" x1="0" y1="630" x2="0" y2="844" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#ffd39a" stop-opacity=".5"/>
+            <stop offset=".6" stop-color="#ffb877" stop-opacity=".08"/>
+            <stop offset="1" stop-color="#ffb877" stop-opacity="0"/>
+          </linearGradient>
+          <pattern id="waveMobile" width="120" height="26" patternUnits="userSpaceOnUse">
+            <path d="M0 13 q30 -8 60 0 t60 0" fill="none" stroke="#d8f2e8" stroke-opacity=".2" stroke-width="1.6"/>
+          </pattern>
+        </defs>
+
+        <rect width="390" height="640" fill="url(#skyMobile)"/>
+        <circle cx="338" cy="552" r="150" fill="url(#sunGlowMobile)"/>
+        <circle cx="338" cy="552" r="36" fill="#ffdc9d"/>
+
+        <g fill="none" stroke="#04202a" stroke-width="2.4" stroke-linecap="round" opacity=".6">
+          <path d="M108 250 q9 -8 18 0 q9 -8 18 0"/>
+          <path d="M158 198 q7 -6 14 0 q7 -6 14 0"/>
+        </g>
+
+        <!-- 远岛 -->
+        <g fill="#053a3e">
+          <path d="M0 630 L0 606 C 26 598 48 608 76 602 C 104 596 128 610 158 606 C 186 602 212 614 244 610 L 244 630 Z" opacity=".85"/>
+          <path d="M298 630 C 320 619 344 626 362 617 C 374 611 383 614 390 612 L 390 630 Z" opacity=".8"/>
+        </g>
+
+        <!-- 帆船 -->
+        <g fill="#04262b">
+          <path d="M84 629 l5 -26 l2 26 Z"/>
+          <path d="M89 630 l20 -2 l-2 3 l-16 1 Z"/>
+        </g>
+
+        <!-- 海面 -->
+        <rect x="0" y="630" width="390" height="214" fill="url(#seaMobile)"/>
+        <path d="M312 630 L364 630 L380 844 L296 844 Z" fill="url(#sunReflectionMobile)" filter="url(#softBlur)" opacity=".7"/>
+        <rect x="0" y="636" width="390" height="208" fill="url(#waveMobile)" opacity=".5"/>
+        <g fill="none" stroke="#ffe3b6" stroke-linecap="round" opacity=".32">
+          <path d="M300 656 q30 -4 60 0" stroke-width="1.6"/>
+          <path d="M290 700 q38 -4 76 0" stroke-width="1.6"/>
+          <path d="M304 752 q26 -4 52 0" stroke-width="1.6"/>
+        </g>
+
+      </svg>
+    </div>
+
+    <div class="hero__frame" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+      <div class="hero__top">
+        <span>Sanya · Travel Poster No.01</span>
+        <span>18°15′N&nbsp;&nbsp;109°30′E</span>
+      </div>
+
+      <div class="hero__center">
+        <p class="hero__kicker">中国 · 海南岛</p>
+        <h1 class="hero__title">三亚</h1>
+        <p class="hero__en">Sanya · Hainan · China</p>
+        <div class="hero__rule" aria-hidden="true"><span></span></div>
+        <p class="hero__tagline">把冬天，过成夏天</p>
+        <p class="hero__sub">椰风、碧海，和一场永不散场的日落</p>
+      </div>
+
+      <div class="hero__bottom">
+        <ul class="hero__facts">
+          <li><b>30℃</b> 晴</li>
+          <li>最佳季节 <b>11月 — 4月</b></li>
+          <li>建议停留 <b>3 天 2 晚</b></li>
+        </ul>
+        <a class="scroll-cue" href="#about">向下探索<i aria-hidden="true"></i></a>
+      </div>
+    </div>
+
+    <p class="hero__side" aria-hidden="true">北纬十八度的夏天</p>
+  </header>
+
+  <main id="main">
+    <!-- ================= 开篇 ================= -->
+    <section class="intro" id="about">
+      <div class="wrap intro__grid">
+        <div class="intro__lead reveal">
+          <p class="eyebrow">Why Sanya</p>
+          <h2>北纬 18°，<br>一年有 <span>300 天</span><br>适合奔向海边。</h2>
+          <p class="lede">三亚是中国唯一的热带滨海旅游城市。当北方开始下雪，这里的海风仍然是温的：短袖、椰青、拖鞋，和一场落在海平面上的日落。</p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat">
+            <strong>25.4<span>℃</span></strong>
+            <p>年平均气温</p>
+          </div>
+          <div class="stat">
+            <strong>209<span>km</span></strong>
+            <p>海岸线长度</p>
+          </div>
+          <div class="stat">
+            <strong>3<span>家</span></strong>
+            <p>国家 5A 级景区</p>
+          </div>
+          <div class="stat">
+            <strong>18<span>°N</span></strong>
+            <p>北纬位置</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 目的地 ================= -->
+    <section class="places" id="places">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">01 / Destinations</p>
+            <h2>六个值得<em>奔赴</em>的地方</h2>
+          </div>
+          <p class="lede">从月牙形的沙滩到能见度二十米的海底，三亚的玩法不止一种。</p>
+        </div>
+
+        <div class="places__grid">
+          <article class="place reveal">
+            <div class="place__art" style="--sky1:#bdf3e6; --sky2:#7dd9cd; --sea1:#0f7f86; --sea2:#064c56; --sun:#fff2c8; --island:#0b6469;">
+              <span class="place__num">01</span>
+              <span class="place__en">Yalong Bay</span>
+            </div>
+            <div class="place__body">
+              <h3>亚龙湾</h3>
+              <p>七公里的月牙形沙滩，沙细如粉、水清见底，被称为“天下第一湾”。度假酒店沿湾排开，适合躺平。</p>
+              <ul class="tags"><li>亲子</li><li>浮潜</li><li>度假酒店</li></ul>
+            </div>
+          </article>
+
+          <article class="place reveal">
+            <div class="place__art" style="--sky1:#cdeeff; --sky2:#8fd2f2; --sea1:#1683b7; --sea2:#0a4f75; --sun:#fff6dc; --island:#0b5f84;">
+              <span class="place__num">02</span>
+              <span class="place__en">Wuzhizhou Island</span>
+            </div>
+            <div class="place__body">
+              <h3>蜈支洲岛</h3>
+              <p>潜水爱好者的心头好，海水能见度高，环岛电瓶车一路都是观景台。清晨上岛，人少、光好。</p>
+              <ul class="tags"><li>潜水</li><li>海岛</li><li>日出</li></ul>
+            </div>
+          </article>
+
+          <article class="place reveal">
+            <div class="place__art" style="--sky1:#ffe3ba; --sky2:#ffb27d; --sea1:#d8664f; --sea2:#8f3a38; --sun:#fff1cf; --island:#a4473c;">
+              <span class="place__num">03</span>
+              <span class="place__en">Tianya Haijiao</span>
+            </div>
+            <div class="place__body">
+              <h3>天涯海角</h3>
+              <p>两块刻着“天涯”“海角”的巨石，是三亚最老的地标。傍晚来，逆光下的礁石与浪花最好看。</p>
+              <ul class="tags"><li>地标</li><li>日落</li><li>人文</li></ul>
+            </div>
+          </article>
+
+          <article class="place reveal">
+            <div class="place__art" style="--sky1:#e2ffe9; --sky2:#a8e6c1; --sea1:#3eae86; --sea2:#146b59; --sun:#fff8d6; --island:#1a7a63;">
+              <span class="place__num">04</span>
+              <span class="place__en">Houhai Village</span>
+            </div>
+            <div class="place__body">
+              <h3>后海村</h3>
+              <p>皇后湾的浪温柔又绵长，是国内最适合学冲浪的地方之一。渔村小巷里藏着咖啡与烧烤。</p>
+              <ul class="tags"><li>冲浪</li><li>文艺</li><li>夜市</li></ul>
+            </div>
+          </article>
+
+          <article class="place reveal">
+            <div class="place__art" style="--sky1:#fff3d2; --sky2:#ffd892; --sea1:#d8a256; --sea2:#8e6229; --sun:#fffaf0; --island:#96682c;">
+              <span class="place__num">05</span>
+              <span class="place__en">Nanshan</span>
+            </div>
+            <div class="place__body">
+              <h3>南山文化旅游区</h3>
+              <p>108 米的海上观音矗立海中，园林与佛寺顺着海岸铺展。适合安排半天的安静行程。</p>
+              <ul class="tags"><li>人文</li><li>祈福</li><li>园林</li></ul>
+            </div>
+          </article>
+
+          <article class="place reveal">
+            <div class="place__art" style="--sky1:#d8f2ff; --sky2:#8cd3ea; --sea1:#2a7fa6; --sea2:#123c5c; --sun:#eafaff; --island:#1c5a78;">
+              <span class="place__num">06</span>
+              <span class="place__en">Atlantis Sanya</span>
+            </div>
+            <div class="place__body">
+              <h3>亚特兰蒂斯</h3>
+              <p>水世界与“失落的空间”水族馆是亲子行程的安全牌。夜场滑道排队更短，记得带防水袋。</p>
+              <ul class="tags"><li>亲子</li><li>水上乐园</li><li>酒店</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 三日行程 ================= -->
+    <section class="days" id="plan">
+      <div class="wrap">
+        <div class="section-head section-head--dark section-head--split reveal">
+          <div>
+            <p class="eyebrow eyebrow--light">02 / 3 Days in Sanya</p>
+            <h2>三天两晚，<br>刚刚好的<em>海边节奏</em></h2>
+          </div>
+          <p class="lede">不赶景点，把时间留给海。第一天看日落，第二天扎进海里，第三天慢慢返程。</p>
+        </div>
+
+        <ol class="days__list">
+          <li class="day reveal">
+            <div class="day__top"><span class="day__no">D1</span><span class="day__en">Arrival</span></div>
+            <h3>抵达 · 三亚湾</h3>
+            <ul class="day__steps">
+              <li><time>15:00</time><span>凤凰机场落地，前往三亚湾酒店办理入住</span></li>
+              <li><time>17:30</time><span>椰梦长廊散步，等一场落在海上的日落</span></li>
+              <li><time>20:00</time><span>第一市场挑海鲜，旁边加工店现做</span></li>
+            </ul>
+          </li>
+          <li class="day reveal">
+            <div class="day__top"><span class="day__no">D2</span><span class="day__en">Ocean Day</span></div>
+            <h3>蜈支洲岛 · 后海</h3>
+            <ul class="day__steps">
+              <li><time>08:30</time><span>坐第一班船上岛，避开人流与正午的晒</span></li>
+              <li><time>10:00</time><span>浮潜或摩托艇，海水能见度最高的时候</span></li>
+              <li><time>16:00</time><span>回后海冲浪，傍晚在渔村吃烧烤</span></li>
+            </ul>
+          </li>
+          <li class="day reveal">
+            <div class="day__top"><span class="day__no">D3</span><span class="day__en">Slow Morning</span></div>
+            <h3>亚龙湾 · 返程</h3>
+            <ul class="day__steps">
+              <li><time>09:00</time><span>亚龙湾沙滩漫步，海水刚醒，光线很软</span></li>
+              <li><time>12:00</time><span>一顿椰子鸡，把海风的味道打包带走</span></li>
+              <li><time>15:00</time><span>免税城补货，18:00 前抵达机场</span></li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= 味觉 ================= -->
+    <section class="taste" id="taste">
+      <div class="wrap taste__grid">
+        <div class="taste__intro reveal">
+          <p class="eyebrow">03 / Local Flavor</p>
+          <h2>海风是咸的，<br>甜品是<em>椰奶味</em>的。</h2>
+          <p class="lede">在三亚，吃是一件很慢的事：一碗粉、一锅椰子鸡、一份清补凉，可以从早吃到夜。</p>
+          <p class="taste__note">小提示：海鲜加工店先问清单价与加工费，再下单；椰子鸡的蘸料记得加沙姜和小青桔。</p>
+
+          <div class="taste__night">
+            <h3>入夜以后</h3>
+            <ul>
+              <li><span>第一市场 · 海鲜与清补凉</span><span>18:00 — 00:00</span></li>
+              <li><span>后海夜市 · 烧烤与冰啤</span><span>19:00 — 02:00</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <ul class="taste__list">
+          <li class="reveal">
+            <span class="taste__idx">01</span>
+            <div><h3>椰子鸡火锅</h3><p>椰青水做汤底，文昌鸡煮到刚熟，蘸沙姜酱油，清甜得不像火锅。</p></div>
+            <span class="taste__tag">必吃</span>
+          </li>
+          <li class="reveal">
+            <span class="taste__idx">02</span>
+            <div><h3>清补凉</h3><p>椰奶、红豆、芋圆、西瓜与冰碴，三亚的深夜里，一碗就能续命。</p></div>
+            <span class="taste__tag">夜宵</span>
+          </li>
+          <li class="reveal">
+            <span class="taste__idx">03</span>
+            <div><h3>抱罗粉</h3><p>酸笋与花生熬出的浓汤，配一碗海南粉，是本地人标准的早餐。</p></div>
+            <span class="taste__tag">早餐</span>
+          </li>
+          <li class="reveal">
+            <span class="taste__idx">04</span>
+            <div><h3>和乐蟹</h3><p>膏满黄肥，清蒸最能吃出鲜甜；香辣做法更适合重口味的人。</p></div>
+            <span class="taste__tag">海鲜</span>
+          </li>
+          <li class="reveal">
+            <span class="taste__idx">05</span>
+            <div><h3>芒果肠粉</h3><p>椰浆做的肠粉裹着新鲜芒果，冰冰凉凉，是甜品的另一种答案。</p></div>
+            <span class="taste__tag">甜品</span>
+          </li>
+          <li class="reveal">
+            <span class="taste__idx">06</span>
+            <div><h3>第一市场海鲜</h3><p>自己挑虾蟹贝类，拎到旁边加工店代做，人均比想象中温柔。</p></div>
+            <span class="taste__tag">体验</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= 贴士 ================= -->
+    <section class="tips" id="tips">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">04 / Before You Go</p>
+          <h2>出发前，<em>记住四件事</em></h2>
+        </div>
+        <div class="tips__grid">
+          <article class="tip reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+            </svg>
+            <h3>季节</h3>
+            <p>11 月到次年 4 月最舒服；8—10 月是台风季，出海项目容易停航。</p>
+          </article>
+          <article class="tip reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 2.5v1M12 20.5v1"/>
+            </svg>
+            <h3>防晒</h3>
+            <p>紫外线全年在线。SPF50+、遮阳帽、墨镜，下水时穿长袖水母衣。</p>
+          </article>
+          <article class="tip reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2.5 15.5l19-7.5-4 11-3.5-3.2-3 2.2.3-4.3"/>
+              <path d="M9.3 13.7L21.5 8"/>
+            </svg>
+            <h3>交通</h3>
+            <p>凤凰机场到市区约 30 分钟；环岛高铁可去海口、万宁，当天往返。</p>
+          </article>
+          <article class="tip reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2"/>
+              <path d="M8 3v4M16 3v4M3 10h18"/>
+              <path d="M8 15h2M14 15h2"/>
+            </svg>
+            <h3>预订</h3>
+            <p>寒假与春节是旺季。酒店、蜈支洲岛船票与热门餐厅，都建议提前订。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 结尾 ================= -->
+    <section class="outro" id="go">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">See You in Sanya</p>
+          <h2>这个冬天，去三亚。</h2>
+          <p>18°15′N &nbsp;·&nbsp; 109°30′E &nbsp;·&nbsp; 海南 · 中国</p>
+          <a href="#top">回到海报顶部 ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>三亚旅行海报 · 2026</span>
+      <span>页面为设计演示，文中信息仅供参考</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+      items.forEach(function (el, i) {
+        el.style.transitionDelay = (Math.min(i % 6, 5) * 60) + 'ms';
+        io.observe(el);
+      });
+    }());
+  </script>
+</body>
+</html>
