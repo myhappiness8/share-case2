@@ -322,6 +322,26 @@
       color: rgba(255, 247, 233, .92);
       text-shadow: 0 1px 4px rgba(2, 18, 22, .55), 0 0 26px rgba(2, 18, 22, .4);
     }
+    .hero__sign {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 24px;
+      font-family: var(--font-serif);
+      font-size: clamp(15px, 1.4vw, 18px);
+      letter-spacing: .42em;
+      text-indent: .42em;
+      color: #ffd9a6;
+      text-shadow: 0 1px 16px rgba(2, 18, 22, .6);
+    }
+    .hero__sign::before,
+    .hero__sign::after {
+      content: "";
+      width: clamp(24px, 3.4vw, 44px);
+      height: 1px;
+      background: currentColor;
+      opacity: .55;
+    }
 
     .hero__bottom {
       display: flex;
@@ -1115,6 +1135,7 @@
         <div class="hero__rule" aria-hidden="true"><span></span></div>
         <p class="hero__tagline">把冬天，过成夏天</p>
         <p class="hero__sub">椰风、碧海，和一场永不散场的日落</p>
+        <p class="hero__sign">邹青</p>
       </div>
 
       <div class="hero__bottom">
@@ -1404,7 +1425,7 @@
 
   <footer>
     <div class="wrap">
-      <span>三亚旅行海报 · 2026.12.02</span>
+      <span>三亚旅行海报 · 邹青 · 2026.12.02</span>
       <span>页面为设计演示，文中信息仅供参考</span>
     </div>
   </footer>
